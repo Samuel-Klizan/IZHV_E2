@@ -104,7 +104,7 @@ public class GameManager : MonoBehaviour
             GetChildNamed(scoreText, "Value").GetComponent<Text>().text = $"{(int)(mCurrentScore)}";
             difficultyAmplifier += Time.deltaTime * 0.025f;
             difficultyAmplifier = Mathf.Min(difficultyAmplifier, maxDifficulty);
-            Debug.Log(difficultyAmplifier);
+            //Debug.Log(difficultyAmplifier);
         }
     }
 

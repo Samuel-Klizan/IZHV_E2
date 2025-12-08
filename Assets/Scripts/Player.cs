@@ -98,6 +98,10 @@ public class Player : MonoBehaviour
     /// Current state of gravity - 1.0 for down, -1.0f for up.
     /// </summary>
     private float mCurrentGravity = 1.0f;
+
+    public int maxJumps = 2;
+    private int usedJumps = 0;
+    private float nextJumpReset;
     
     /// <summary>
     /// Called before the first frame update.
@@ -126,8 +130,23 @@ public class Player : MonoBehaviour
         mSwitchedGravity &= !onGround;
 
         // Impart the initial impulse if we are jumping.
-        if (jumpMovement && onGround)
-        { mRB.velocity = -Physics2D.gravity * jumpVelocity; }
+        //if (jumpMovement && onGround)
+        //{ mRB.velocity = -Physics2D.gravity * jumpVelocity; }
+
+        if (!jumpMovement && onGround && Time.time >= nextJumpReset)
+        {
+            usedJumps = 0;
+        }
+
+        if (jumpMovement)
+        {
+            if (onGround || usedJumps < maxJumps)
+            {
+                usedJumps++;
+                mRB.velocity = -Physics2D.gravity * jumpVelocity;
+                nextJumpReset = Time.time + 0.1f;
+            }
+        }
         
         // Switch gravity with vertical movement.
         if (verticalMovement != 0.0 && !mSwitchedGravity)
