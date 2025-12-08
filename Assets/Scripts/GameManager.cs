@@ -52,6 +52,9 @@ public class GameManager : MonoBehaviour
     /// Singleton instance of the GameManager.
     /// </summary>
     private static GameManager sInstance;
+
+    public static float difficultyAmplifier = 0.2f;
+    private static float maxDifficulty = 4.0f;
     
     /// <summary>
     /// Getter for the singleton GameManager object.
@@ -99,6 +102,9 @@ public class GameManager : MonoBehaviour
             mCurrentScore += Time.deltaTime;
             // Update the score text.
             GetChildNamed(scoreText, "Value").GetComponent<Text>().text = $"{(int)(mCurrentScore)}";
+            difficultyAmplifier += Time.deltaTime * 0.025f;
+            difficultyAmplifier = Mathf.Min(difficultyAmplifier, maxDifficulty);
+            Debug.Log(difficultyAmplifier);
         }
     }
 
@@ -118,6 +124,7 @@ public class GameManager : MonoBehaviour
             startText.SetActive(false);
             scoreText.SetActive(true);
             lossText.SetActive(false);
+            difficultyAmplifier = 0.2f;
         }
         else
         { // Setup a new game -> Wait for start.
@@ -128,6 +135,7 @@ public class GameManager : MonoBehaviour
             startText.SetActive(true);
             scoreText.SetActive(false);
             lossText.SetActive(false);
+            difficultyAmplifier = 0.2f;
         }
         
         // Set the state.

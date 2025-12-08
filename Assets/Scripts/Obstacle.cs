@@ -34,6 +34,8 @@ public class Obstacle : MonoBehaviour
     /// </summary>
     private BoxCollider2D mBC;
 
+    private float currentDifficulty;
+
     /// <summary>
     /// Called before the first frame update.
     /// </summary>
@@ -41,21 +43,27 @@ public class Obstacle : MonoBehaviour
     {
         mRB = GetComponent<Rigidbody2D>();
         mBC = GetComponent<BoxCollider2D>();
-
-        mRB.velocity = movementDirection * movementSpeed;
     }
 
     /// <summary>
     /// Update called once per frame.
     /// </summary>
     void Update()
-    { }
+    {
+      currentDifficulty = GameManager.difficultyAmplifier;
+    }
 
-    /// <summary>
-    /// Event triggered when we collide with something.
-    /// </summary>
-    /// <param name="other">The thing we collided with.</param>
-    private void OnCollisionEnter2D(Collision2D other)
+  void FixedUpdate()
+  {
+    mRB.velocity = movementDirection * (movementSpeed+currentDifficulty);
+  }
+
+
+  /// <summary>
+  /// Event triggered when we collide with something.
+  /// </summary>
+  /// <param name="other">The thing we collided with.</param>
+  private void OnCollisionEnter2D(Collision2D other)
     {
         // Check the collided object against the layer mask.
         var hitDespawn = mBC.IsTouchingLayers(despawnLayerMask);

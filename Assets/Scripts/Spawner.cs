@@ -18,7 +18,7 @@ public class Spawner : MonoBehaviour
     /// <summary>
     /// Mean frequency of spawning as n per second.
     /// </summary>
-    public float spawnFrequencyMean = 1.0f;
+    public float spawnFrequencyMean = 4.0f;
     
     /// <summary>
     /// Standard deviation of the frequency of spawning as n per second.
@@ -66,13 +66,15 @@ public class Spawner : MonoBehaviour
     /// </summary>
     void Update()
     {
+        float currentDifficulty = GameManager.difficultyAmplifier;
+
         if (spawnObstacles)
         { // Check if we should spawn.
             spawnAccumulator += Time.deltaTime;
             if (spawnAccumulator >= nextSpawnIn)
             { // Spawn at most one obstacle per frame.
                 spawnAccumulator -= nextSpawnIn;
-                nextSpawnIn = RandomNormal(spawnFrequencyMean, spawnFrequencyStd);
+                nextSpawnIn = RandomNormal(spawnFrequencyMean/currentDifficulty, spawnFrequencyStd);
                 
                 SpawnObstacle();
             }
